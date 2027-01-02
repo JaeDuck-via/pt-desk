@@ -55,7 +55,25 @@
     );
   }
 
-  // 4. Member Story ①: Interactive Homework Checklist
+  // 4. Member Story ①: Coaching Tone Toggle + Interactive Homework Checklist
+  const toneBtns = document.querySelectorAll(".tone-btn");
+  const toneToastText = document.getElementById("toneToastText");
+  const TONE_COPY = {
+    tight: "“탄·단·지 체크 완료 · 다음 끼니 단백질만 +10g 채워봐요!”",
+    cheer: "“잘 챙겨 드셨네요! 이 리듬 그대로 이어가요 👍”",
+    autonomous: "“기록 완료 · 궁금한 점 있을 때 편하게 물어보세요.”",
+  };
+  toneBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      toneBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tone = btn.dataset.tone;
+      if (toneToastText && TONE_COPY[tone]) {
+        toneToastText.textContent = TONE_COPY[tone];
+      }
+    });
+  });
+
   const hwItems = document.querySelectorAll(".hw-item");
   const hwCount = document.getElementById("hwCount");
   function updateHwCount() {
@@ -222,7 +240,7 @@
     reviewBtn.addEventListener("click", () => {
       checked = !checked;
       reviewBtn.classList.toggle("is-done", checked);
-      reviewBtn.textContent = checked ? "확인 완료 ✓" : "완벽해요 👏";
+      reviewBtn.textContent = checked ? "👍 잘했어요 · 확인 완료" : "🌿 괜찮아요, 내일 다시!";
       reviewBadge.classList.toggle("is-done", checked);
       reviewBadge.textContent = checked ? "미확인 0" : "미확인 1";
     });
@@ -231,6 +249,7 @@
   const checkinBtn = document.getElementById("checkinBtn");
   const memberCount = document.getElementById("memberCount");
   const memberStatus = document.getElementById("memberStatus");
+  const workoutSummaryTag = document.getElementById("workoutSummaryTag");
   if (checkinBtn && memberCount && memberStatus) {
     let remaining = 4;
     checkinBtn.addEventListener("click", () => {
@@ -241,10 +260,12 @@
         memberCount.classList.remove("is-warn");
         memberStatus.textContent = "정상 이용 중";
         memberStatus.classList.remove("is-warn");
+        if (workoutSummaryTag) workoutSummaryTag.textContent = "하체 · 스쿼트 5세트";
         return;
       }
       remaining -= 1;
       memberCount.textContent = `${remaining}회`;
+      if (workoutSummaryTag) workoutSummaryTag.textContent = "요약 전송됨 · 하체 5세트";
       if (remaining <= 3) {
         memberCount.classList.add("is-warn");
         memberStatus.textContent = "재등록 임박";
